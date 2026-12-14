@@ -1,0 +1,53 @@
+.project-list {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 11vw, 10rem);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: end;
+}
+
+.project-row__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding-bottom: 0.5rem;
+}
+
+.project-row__text .rule { margin-block: 0.25rem 0; }
+
+.project-row__text .heading a { transition: opacity var(--transition); }
+.project-row__text .heading a:hover { opacity: 0.6; }
+
+/* Abwechselnd links/rechts, mit unterschiedlichen Breiten */
+.project-row--left .project-row__image { grid-column: 1 / span 7; }
+.project-row--left .project-row__text  { grid-column: 9 / span 4; }
+
+.project-row--right .project-row__image { grid-column: 6 / span 7; grid-row: 1; }
+.project-row--right .project-row__text  { grid-column: 1 / span 4; grid-row: 1; }
+
+/* Hochformat-Titelbilder nicht zu groß werden lassen */
+.project-row__image .photo { max-height: 85svh; }
+
+/* Hochformat: groß und ganz zu sehen, Breite aus Bildschirmhöhe */
+.project-row.is-portrait .project-row__image .photo { max-height: none; width: min(100%, calc(92svh * var(--ratio))); }
+.project-row--right.is-portrait .project-row__image .photo { margin-left: auto; }
+
+@media (max-width: 760px) {
+  .project-row { grid-template-columns: 1fr; }
+
+  .project-row--left .project-row__image,
+  .project-row--left .project-row__text,
+  .project-row--right .project-row__image,
+  .project-row--right .project-row__text {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

@@ -1,56 +1,33 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
-import HomePage from './pages/HomePage';  // Die Haupt-One-Page-Scroll-Seite
-import BlogPage from './pages/BlogPage';  // Die separate Blog-Seite
-import BerlinPage from './pages/BerlinPage';
-import TanzaniaPage from './pages/TanzaniaPage';
-import NewYorkPage from './pages/NewYorkPage';
-import IstanbulPage from './pages/IstanbulPage';
-import ThailandPage from './pages/ThailandPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import Navbar from './Components/Navbar';
-import ScrollToTop from './Components/ScrollToTop';
-import './App.css';
-import Footer from './Components/Footer';
+import { AnimatePresence } from "framer-motion";
+import { Route, Routes, useLocation } from "react-router-dom";
 
-const AnimatedRoutes = () => {
-  const location = useLocation(); // Router-Location abrufen
+import Layout from "./components/Layout.jsx";
+import Home from "./pages/Home.jsx";
+import Projects from "./pages/Projects.jsx";
+import ProjectDetail from "./pages/ProjectDetail.jsx";
+import About from "./pages/About.jsx";
+import Contact from "./pages/Contact.jsx";
+import Imprint from "./pages/Imprint.jsx";
+import Privacy from "./pages/Privacy.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
-
+export default function App() {
+  const location = useLocation();
 
   return (
-
-    <AnimatePresence mode="wait">  {/* Animations-Unterstützung */}
-
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/berlin" element={<BerlinPage />} />
-        <Route path="/tanzania" element={<TanzaniaPage />} />
-        <Route path="/newyork" element={<NewYorkPage />} />
-        <Route path="/istanbul" element={<IstanbulPage />} />
-        <Route path="/thailand" element={<ThailandPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-      </Routes>
-    </AnimatePresence>
+    <Layout>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/imprint" element={<Imprint />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </AnimatePresence>
+    </Layout>
   );
-};
-
-const App = () => {
-  return (
-    <Router basename='/photography'>
-      <ScrollToTop />
-      <Navbar />
-
-
-      <AnimatedRoutes />  {/* Eingebauter Seitenwechsel mit Animation */}
-
-
-    </Router>
-  );
-};
-
-export default App;
+}
